@@ -6,7 +6,7 @@ notes/2026-11-28-cpne-divide.md."""
 import sys, itertools, json, time
 import numpy as np
 
-def run(U, tie):
+def run(U, tie, want_arrays=False):
     n = 5
     opts = [c for c in itertools.product(range(U + 1), repeat=n) if sum(c) == U]
     if tie == 'equal':  opts.sort(key=lambda c: (max(c), c))        # ties go to the most equal split
@@ -63,11 +63,17 @@ def run(U, tie):
     all_shapes = {}
     for o in opts:
         key = str(tuple(sorted(o, reverse=True))); all_shapes[key] = all_shapes.get(key, 0) + 1
-    return {'U': U, 'tie': tie, 'options': K, 'profiles': int(K ** n),
+    summary = {'U': U, 'tie': tie, 'options': K, 'profiles': int(K ** n),
             'nash_profiles': int(nash.sum()), 'cpne_profiles': int(cpne.sum()), 'sne_profiles': int(sne.sum()),
             'splits_by_shape': all_shapes,
             'nash_outcome_shapes': shapes(nash), 'cpne_outcome_shapes': shapes(cpne), 'sne_outcome_shapes': shapes(sne),
             'cpne_distinct_outcomes': int(len(np.unique(out[cpne]))), 'nash_distinct_outcomes': int(len(np.unique(out[nash])))}
+    wit = {}
+    for k in np.unique(out[cpne]):
+        idx = np.argwhere(cpne & (out == k))[0]
+        wit[str(opts[k]) if k != ZERO else 'zero'] = [list(opts[j]) for j in idx]
+    summary['witness'] = wit
+    return (summary, opts, out, cpne) if want_arrays else summary
 
 if __name__ == '__main__':
     res = []

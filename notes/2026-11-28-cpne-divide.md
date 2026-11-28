@@ -30,3 +30,37 @@ Follow-up predictions (before the run), tie rules by the tied split's top share:
   coalition-proof outcomes. Falsifier: any missing.
 - D5. `greedy` (ties go to the most concentrated split): no one-takes-all split is a coalition-proof outcome.
   Falsifier: any present.
+
+## Results for the two share-based tie rules (`runs/cpne-divide-3equal-3greedy.json`)
+
+| tie rule | Nash outcomes | coalition-proof outcomes | strong Nash outcomes |
+|---|---|---|---|
+| `equal` (ties to the most equal split) | all 35 | the 10 splits (1,1,1,0,0) | the same 10 |
+| `greedy` (ties to the most concentrated split) | all 35 | **all 35** | the 10 splits (1,1,1,0,0) |
+
+D4 and D5 are both falsified, in opposite directions to the RE's guess: `greedy` is the rule under which every
+split is a coalition-proof Nash outcome, and `equal` gives exactly the strong Nash outcomes. The RE's hand argument
+looked only at unanimous supporting profiles.
+
+So the RS's existence claim holds on this grid: five voters, three units, plurality, ties to the most concentrated
+split; every one of the 35 outcomes, including one player taking everything, is the outcome of some coalition-proof
+Nash equilibrium, while only 10 are strong Nash outcomes.
+
+Checks on the solver (`src/cpne_check.py`, the recursion written out directly and memoized): agreement on all 3,125
+profiles at U = 1 under `zero`, `low` and `greedy`; every witness profile confirmed at U = 2 under the same three
+rules (16, 15, 15). U = 3 witnesses under `greedy`: see the addendum below when the check finishes.
+
+## Literature (Opus subagent, 2026-11-28; search summaries and RePEc abstracts only, no full texts)
+
+- No published "everything is coalition-proof" result for majority division was found. The general complaint exists:
+  Xue 2000 ("Negotiation-proof Nash equilibrium", IJGT) on the "nestedness assumption and myopia" of the concept;
+  Chakravorti and Kahn (working paper) and Greenberg 1989/1990 on dropping nestedness.
+- The opposite pattern is reported for voting games with empty cores: the three-player majority dollar game (a split
+  with two votes wins, otherwise the dollar is lost) is cited (Ambrus; Konishi, Le Breton and Weber) as having *no*
+  coalition-proof equilibrium; Feddersen 1993 and Messner and Polborn 2007 report non-existence under plurality for
+  some profiles.
+- Textbook example (Bernheim, Peleg and Whinston; payoffs recalled by the subagent, logic checked by it): a
+  three-player game whose coalition-proof equilibrium is Pareto-dominated by a Nash equilibrium that is rejected only
+  because a two-player sub-coalition would deviate from it.
+- Ray 1989: in cooperative games, admitting only blocks immune to sub-coalition blocks leaves the core unchanged.
+- Fixes that let non-members react: Chwe 1994, Xue 2000; from the subagent's memory, Ray and Vohra 1997.
