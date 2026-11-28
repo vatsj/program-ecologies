@@ -255,6 +255,24 @@ to D is answered by R, player 1 gets z, and x is dominated. ∎
 Remark. The failure in (iii) comes from followers' rankings among outcomes other than x, which Maskin's premise
 leaves free and which decide their replies. Subgame perfect implementation escapes monotonicity the same way.
 
+**P17 (the α-core is the largest commit-first core; the β-core is not the smallest; 2026-11-28).** Finite game, strict
+dominance. A *reply rule* gives, for each coalition S, status quo x and joint action a_S, a nonempty set R of joint
+actions of the others. S blocks x under the rule if some a_S makes every (a_S, b), b in R, strictly better than x
+for all of S; the rule's core is the unblocked set. (i) Every such core is contained in the α-core, which is the
+core of the rule R = everything. (ii) Strong Nash outcomes of the game ⊆ β-core ⊆ α-core, and the first inclusion can
+be strict. (iii) The leader-value core and the β-core are not nested.
+*Proof.* (i) An α-block beats every reply, so it beats those in R. (ii) Strong Nash is the rule R = {x restricted to
+the others}; a β-block has a winning reply to every action of the others, in particular to their part of x, so it is
+a strong Nash objection; β-core ⊆ α-core was noted with P6. In the prisoner's dilemma the β-core is {(C,C)} and there
+is no strong Nash profile. (iii) Scorched-earth game (P5, remark ii): the β-core is {(P,Acc), (A,Acc), (A,C)} and the
+leader-value core is {(A,C)}, strictly inside. Matching pennies in pure actions: the β-core is empty, since each
+player wins by replying; the leader-value core is all four outcomes, since a leader is answered by a loss and no
+outcome is strictly better for both. ∎
+Remarks. The maximality in (i) is within cores where the deviating coalition can commit. Notions that also restrict
+which deviations count (coalition-proof Nash) can accept outcomes outside the α-core: (D,D) in the prisoner's
+dilemma. There is no useful smallest commit-first core: letting the coalition choose the others' reply gives a core
+in which every coalition already gets its best outcome, usually empty.
+
 ## Proved elsewhere (pointers)
 
 - Lemma D′, the scramble (any lineage, any stopping time): RESULTS "The demographic lemma".
