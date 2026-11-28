@@ -1,6 +1,7 @@
 """Coalition-proof Nash, strong Nash and Nash in five-voter divide-the-dollar by plurality vote.
 Each of 5 players votes for a split of U units; the split with the most votes is the outcome.
-Tie rules: 'zero' (a tie gives everyone nothing) and 'low' (the tied split that comes first in a fixed order wins).
+Tie rules: 'zero' (a tie gives everyone nothing); 'low' (the tied split first in lexicographic order wins);
+'equal' / 'greedy' (the tied split with the smallest / largest top share wins, then lexicographic).
 notes/2026-11-28-cpne-divide.md."""
 import sys, itertools, json, time
 import numpy as np
@@ -8,6 +9,8 @@ import numpy as np
 def run(U, tie):
     n = 5
     opts = [c for c in itertools.product(range(U + 1), repeat=n) if sum(c) == U]
+    if tie == 'equal':  opts.sort(key=lambda c: (max(c), c))        # ties go to the most equal split
+    if tie == 'greedy': opts.sort(key=lambda c: (-max(c), c))       # ties go to the most concentrated split
     K = len(opts); ZERO = K
     pay = np.array(opts + [(0,) * n], dtype=np.int8)           # key K = disagreement
     shape = (K,) * n
@@ -71,4 +74,4 @@ if __name__ == '__main__':
     for U, tie in [(int(a.split(':')[0]), a.split(':')[1]) for a in sys.argv[1:]]:
         t = time.time(); r = run(U, tie); r['seconds'] = round(time.time() - t, 1); res.append(r)
         print(json.dumps(r), flush=True)
-    json.dump(res, open('runs/cpne-divide.json', 'w'), indent=1)
+    json.dump(res, open('runs/cpne-divide-' + '-'.join(sys.argv[1:]).replace(':', '') + '.json', 'w'), indent=1)
