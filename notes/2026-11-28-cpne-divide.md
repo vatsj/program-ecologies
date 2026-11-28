@@ -64,3 +64,18 @@ rules (16, 15, 15). U = 3 witnesses under `greedy`: see the addendum below when 
   because a two-player sub-coalition would deviate from it.
 - Ray 1989: in cooperative games, admitting only blocks immune to sub-coalition blocks leaves the core unchanged.
 - Fixes that let non-members react: Chwe 1994, Xue 2000; from the subagent's memory, Ray and Vohra 1997.
+
+## Addendum: U = 3 witnesses under `greedy`, checked by brute force
+
+Three witness profiles for one-takes-all outcomes were confirmed coalition-proof by the direct recursion (3 of 3).
+The witness for "player 5 takes everything": players 1 and 2 vote for "5 takes all", players 3 and 4 vote for
+"4 takes all", player 5 votes for "3 takes all". The count is 2–2–1; the two leaders are equally concentrated and
+the fixed order picks "5 takes all".
+
+Why it survives, which is the RS's mechanism:
+- A pair cannot object directly: its split would tie a one-takes-all split at two votes and lose the tie.
+- Three have-nots can object, with three votes for a split among themselves. But the other votes are now scattered
+  (at most one or two each), so two of the three can switch to a split that cuts out the third and win outright
+  with two votes. The three-player objection is therefore not self-enforcing and is discarded.
+The supporting profile is deliberately not unanimous: scattering the loyal votes is what makes a pair decisive after
+a larger coalition has moved.
