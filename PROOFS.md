@@ -236,6 +236,25 @@ Checked on random games: (b) agrees in 20,000 of 20,000 two-player games; (c) ha
 three-player games but is far from necessary (it holds in about a quarter to a third of the games whose core is
 nonempty).
 
+**P16 (the leader-value core against strong Nash, coalition-proof Nash and Maskin monotonicity; 2026-11-28).** Finite
+games in pure actions, strict dominance, forcing as in P15 with the equilibrium picking the followers' reply.
+(i) The leader-value core is contained in the α-core. (ii) It is not nested with the strong Nash outcomes, nor with
+the coalition-proof Nash outcomes, and its members need not be Nash equilibria. (iii) It is not Maskin monotonic.
+*Proof.* (i) If S has actions after which every reply of the others lands in B, then every sink after that
+commitment lies in B, so S forces B; hence anything α-blocked is dominated. (ii) Prisoner's dilemma: no strong Nash
+profile; (D,D) is the coalition-proof equilibrium; the leader-value core is {(C,C)}, because the pair forces (C,C)
+against (D,D), and a single leader is answered by D whatever it commits to. Game with (U,L) = (2,2), (U,R) = (0,1),
+(D,L) = (1,0), (D,R) = (3,1): (U,L) is strong Nash, but player 1 commits to D, player 2's best reply is R, and
+player 1 gets 3; so (U,L) is not in the leader-value core. Entrant and incumbent (P5, remark): (stay small,
+accommodate) is in the leader-value core and is not a Nash equilibrium. (iii) Two players, x = (U,L), y = (D,L),
+z = (D,R), w = (U,R). Player 2 ranks x first in both profiles. Player 1 ranks z above x above y and w in both.
+In profile R player 2 ranks y above z; in profile Q, z above y. Every lower contour set of x is the same in R and Q
+(for player 2 it is everything). At R, x is in the leader-value core: committing to D is answered by L (outcome y),
+committing to U by L (outcome x), player 2 cannot do better than x, and nothing is better for both. At Q, committing
+to D is answered by R, player 1 gets z, and x is dominated. ∎
+Remark. The failure in (iii) comes from followers' rankings among outcomes other than x, which Maskin's premise
+leaves free and which decide their replies. Subgame perfect implementation escapes monotonicity the same way.
+
 ## Proved elsewhere (pointers)
 
 - Lemma D′, the scramble (any lineage, any stopping time): RESULTS "The demographic lemma".
