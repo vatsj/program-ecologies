@@ -42,3 +42,17 @@ its commitment. `python3 src/lvc_forces.py compare` (`runs/lvc-forces-who-picks.
 With two players and generic payoffs the follower's best reply is unique, so nothing changes. P15 holds under either
 rule with "forces" read accordingly; (b)'s v_i becomes the leader's payoff at the worst of the follower's best
 replies when there are ties.
+
+## Recursive version (RS, 2026-11-29): the followers play the leader-value core of the game with the commitment hard-coded
+
+Definition. L(G) for a finite game G: the outcomes x such that for no coalition S and joint action a_S is
+L(G with a_S fixed) nonempty with every outcome in it strictly better than x for all of S. With no players left,
+L is the single empty profile, so the grand coalition blocks x iff some outcome is strictly better for all. The
+recursion is on the number of free players and names no particular equilibrium. A commitment after which the
+followers' L is empty forces nothing (convention).
+
+Predictions before the comparison (`src/lvc_recursive.py`):
+- R1. Two players: L equals the sink version (equilibrium picks) in every random game. Falsifier: one difference.
+- R2. Three players: L is nonempty at least as often as the sink version. Falsifier: a lower rate.
+- R3. Three players: a commitment that leaves the followers with an empty L occurs in more than 5% of games.
+  Falsifier: under 5%.
