@@ -82,3 +82,17 @@ Battle of the sexes has an empty leader-value core (each wants to lead). So:
 So with the "forces nothing" convention the recursive core is not contained in the α-core. A fallback is needed when
 the followers' core is empty: all replies (then α-blocks always count), or the followers' sinks.
 The large number game does not serve as the gadget: its leader-value core is everything, not empty.
+
+## With transfers (RS's question, 2026-11-29)
+
+Transferable version (`src/lvc_tu.py`): a coalition's worth v(S) is the best total payoff it can secure by a
+commitment, counting the worst total over the followers' minimal sinks, where follower coalitions move when their
+*total* rises (they can share it); v(N) is the best total. The core is nonempty iff the Bondareva–Shapley
+inequalities hold (two players: v1 + v2 ≤ v(N); three: the singleton partition, each one-against-two partition, and
+half the sum of the pairs).
+Predictions before the run:
+- T1. Two players: the transferable core is nonempty whenever the non-transferable one is. Falsifier: a game with
+  the latter nonempty and the former empty.
+- T2. Three players: the transferable core is nonempty more often than the non-transferable one, but not always.
+  Falsifier: a lower rate, or 100%.
+- T3. Battle of the sexes stays empty with transfers. Falsifier: nonempty.
