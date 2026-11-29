@@ -55,4 +55,4 @@ if __name__ == '__main__':
                 s = F.analyse(n, nact, u, leader_picks=False)[0]
                 c['sink_nonempty'] += s; c['same_set_emptiness'] += (s == bool(core)); c['both'] += (s and bool(core))
         out[f'n{n}_a{nact}'] = c; print(n, nact, c, flush=True)
-    json.dump(out, open('runs/lvc-recursive.json', 'w'), indent=1)
+    json.dump(out, open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'runs', 'lvc-recursive.json'), 'w'), indent=1)

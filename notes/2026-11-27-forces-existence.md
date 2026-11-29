@@ -56,3 +56,16 @@ Predictions before the comparison (`src/lvc_recursive.py`):
 - R2. Three players: L is nonempty at least as often as the sink version. Falsifier: a lower rate.
 - R3. Three players: a commitment that leaves the followers with an empty L occurs in more than 5% of games.
   Falsifier: under 5%.
+
+Results (`runs/lvc-recursive.json`, seed 20261129; the script's save path failed on the first run and the printed
+numbers were written to the file by hand):
+
+| players × actions | games | recursive core nonempty | sink version nonempty | same verdict on emptiness | games with a commitment leaving the followers' core empty |
+|---|---|---|---|---|---|
+| 2 × 3 | 5,000 | 4,108 | 4,108 | 5,000 | 0 |
+| 3 × 2 | 20,000 | 16,188 (81%) | 16,578 (83%) | 18,596 (93%) | 9,007 (45%) |
+| 3 × 3 | 2,000 | 1,547 (77%) | 1,627 (81%) | 1,776 (89%) | 1,613 (81%) |
+| 4 × 2 | 2,000 | 1,522 (76%) | not run | | 1,902 (95%) |
+
+R1 holds. R2 falsified: the recursive core is nonempty slightly less often than the sink version (the two differ in
+both directions, in 7–11% of games). R3 holds: empty follower cores are common, so the convention for them matters.
