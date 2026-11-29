@@ -273,6 +273,24 @@ which deviations count (coalition-proof Nash) can accept outcomes outside the α
 dilemma. There is no useful smallest commit-first core: letting the coalition choose the others' reply gives a core
 in which every coalition already gets its best outcome, usually empty.
 
+**P18 (leader-value equilibria as response maps are Nash, and need the recursive core; 2026-11-29).** Finite game,
+pure actions, strict dominance. A leader-value equilibrium is a map ρ from subprofiles to full profiles extending
+them that is consistent (q ⊆ p ⊆ ρ(q) implies ρ(p) = ρ(q)) and rational after every commitment (for no q, coalition
+S of q's blank players and actions a_S does every member of S strictly prefer ρ(q + a_S) to ρ(q)). Let x = ρ(∅).
+(i) x is a Nash equilibrium of the game. (ii) For every proper nonempty S, ρ restricted to subprofiles extending x_S
+is an equilibrium of the game with x_S fixed, realizing x. (iii) For every coalition S and a_S, the game with a_S
+fixed has an equilibrium. (iv) x is in the recursive core L(G), and L of every such subgame is nonempty.
+*Proof.* (iii) and (ii): consistency and rationality are inherited by the restriction of ρ to subprofiles extending
+a_S; with a_S = x_S consistency gives ρ(x_S) = x. (i): take S = N minus player i in (ii); the game with x_{−i} fixed
+has one player, and rationality at q = x_{−i} says no action of i is strictly better than x_i against x_{−i}.
+(iv): by induction on the number of free players, ρ(a_S) restricted lies in L of the game with a_S fixed (the base
+case is the single empty profile). Rationality at ∅ says not every member of S strictly prefers ρ(a_S) to x, so not
+every element of that L is strictly preferred, and S does not block x in the definition of L. ∎
+Remark. The converse fails widely: on 4,000 random three-player, two-action games an equilibrium exists in 13.6%,
+L(G) is nonempty in 81%, and 1,367 games have L nonempty everywhere and no equilibrium. The exact recursive
+description E(G) is in `notes/2026-11-27-forces-existence.md` and matched exhaustive search in 4,000 of 4,000 games.
+The entrant–incumbent status quo (P5, remark) is in L and is not an equilibrium outcome.
+
 ## Proved elsewhere (pointers)
 
 - Lemma D′, the scramble (any lineage, any stopping time): RESULTS "The demographic lemma".

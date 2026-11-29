@@ -123,3 +123,27 @@ Claims, written before the check (`src/lve_exact.py`, three players, two actions
   part of x. Falsifier: no game where N1's conditions hold and no equilibrium exists.
 - N3. With three players and generic payoffs, an equilibrium exists iff every two-player subgame has a nonempty L
   and some x in L(G) lies in L(G with x_i fixed) for each player i. Falsifier: one game where the two disagree.
+
+Results (`runs/lve-exact.json`, `runs/lve-recursive-check.json`; 4,000 random games each, three players, two actions):
+
+| | games |
+|---|---|
+| an equilibrium (response map) exists, by exhaustive search | 542 (13.6%) |
+| recursive core L(G) nonempty | 3,243 (81%) |
+| L nonempty in every subgame | 2,060 (52%) |
+| both of the last two | 1,909, of which 1,367 have no equilibrium |
+| equilibrium exists but L(G) empty, or some subgame's L empty | 0 |
+
+N1 holds (the conditions are necessary). N2 holds (they are far from sufficient). N3 falsified: the RE's
+characterization held in 1,075 games against 542 with an equilibrium.
+
+What was missing: **an equilibrium outcome must be a Nash equilibrium of the game.** Consistency says that once
+everyone but player i has played their part of x, the response is still x; rationality after that commitment says
+player i cannot gain by changing action with nobody left to respond. More generally x restricted must be an
+equilibrium outcome of every subgame obtained by fixing part of x. The exact recursion (matches exhaustive search in
+4,000 of 4,000 fresh games; every equilibrium outcome found is a Nash equilibrium):
+E(G) = outcomes x such that (i) E of every subgame fixing a coalition's actions is nonempty; (ii) x restricted is in
+E(G with x_S fixed) for every proper nonempty S; (iii) for every S and a_S some y in E(G with a_S fixed) is not
+strictly preferred to x by all of S; (iv) nothing is strictly better for everyone.
+So the doc's equilibrium is much stronger than the leader-value core computed so far (L, or the sink version): the
+entrant–incumbent status quo is in L and is not an equilibrium outcome, since it is not a Nash equilibrium.
