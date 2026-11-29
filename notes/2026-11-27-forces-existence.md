@@ -69,3 +69,16 @@ numbers were written to the file by hand):
 
 R1 holds. R2 falsified: the recursive core is nonempty slightly less often than the sink version (the two differ in
 both directions, in 7–11% of games). R3 holds: empty follower cores are common, so the convention for them matters.
+
+## The empty-core convention matters: a three-player example (2026-11-29)
+
+Player 1 chooses Stay or Go. Stay pays (1, 3, 3) whatever players 2 and 3 do. After Go, player 1 gets 10 and
+players 2 and 3 play battle of the sexes: (A,A) pays them (2,1), (B,B) pays (1,2), a mismatch (0,0).
+Battle of the sexes has an empty leader-value core (each wants to lead). So:
+- under "a commitment that leaves the followers' core empty forces nothing", player 1's Go is not an objection and
+  the recursive core is the four Stay outcomes, although Go is better for player 1 against every reply (an α-block);
+- the sink version has an empty core (computed): Go is an objection to Stay, and the Go outcomes are blocked by
+  players 2 and 3 in turn.
+So with the "forces nothing" convention the recursive core is not contained in the α-core. A fallback is needed when
+the followers' core is empty: all replies (then α-blocks always count), or the followers' sinks.
+The large number game does not serve as the gadget: its leader-value core is everything, not empty.
