@@ -110,3 +110,16 @@ nonempty *less* often on random games. Transfers enlarge what the grand coalitio
 blocking coalition object whenever its total rises, without needing every member to gain at an actual outcome.
 Contrast: in the structured families of RESULTS "The leader-value core: where it exists" (Cournot, public goods)
 transfers removed most emptiness (Cournot: 82–94% empty without, 0–5% with).
+
+## Is the recursive core necessary for an equilibrium to exist? (RS's question, 2026-11-29)
+
+Leader-value equilibrium (the RS's doc): a response map ρ sending every subprofile q to a full profile extending
+it, *consistent* (q ⊆ p ⊆ ρ(q) implies ρ(p) = ρ(q)) and *rational after every commitment* (for no q, coalition S of
+q's blank players and actions a does every member of S strictly prefer ρ(q + a) to ρ(q)).
+Claims, written before the check (`src/lve_exact.py`, three players, two actions, exhaustive search over ρ):
+- N1. If an equilibrium exists then the recursive core L(G) is nonempty and so is L of every subgame with a
+  coalition's actions fixed. Falsifier: a game with an equilibrium and an empty L somewhere.
+- N2. Those two conditions are not sufficient: the realized x must also lie in L of each subgame obtained by fixing
+  part of x. Falsifier: no game where N1's conditions hold and no equilibrium exists.
+- N3. With three players and generic payoffs, an equilibrium exists iff every two-player subgame has a nonempty L
+  and some x in L(G) lies in L(G with x_i fixed) for each player i. Falsifier: one game where the two disagree.
