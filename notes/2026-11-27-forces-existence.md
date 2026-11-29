@@ -165,3 +165,18 @@ Comparison on 20,000 random three-player, two-action games (`runs/lvc-deviations
 | deviations only, every deviation's subgame core required nonempty | 12,064 (60.3%) |
 
 In 6,747 games (34%) the deviations-only core is nonempty and contains no Nash equilibrium.
+
+## The response map with "deviation = disagreeing with a supercoalition" (RS, 2026-11-29)
+
+The RS's objection to "the response map cannot express this": the responder is always the whole set of blank
+players, and a filled-in action is a deviation exactly when it disagrees with what a larger group's response
+assigned. In terms of the response map ρ: a subprofile q is *inherited* if for some nonempty set D of its players,
+q restricted to D is what ρ assigns D in response to q without D; otherwise q is a *deviation*.
+Definition under test (`src/lve_deviation_map.py`): ρ consistent (q ⊆ p ⊆ ρ(q) implies ρ(p) = ρ(q)), and rational at
+∅ and at every deviation q: for no coalition S of q's blank players and actions a_S ≠ ρ(q) on S does every member of
+S strictly prefer ρ(q + a_S) to ρ(q).
+Claims before the check (three players, two actions, exhaustive search):
+- M1. Outcomes of such maps need not be Nash equilibria. Falsifier: every realized outcome is Nash.
+- M2. Every realized outcome lies in the deviations-only recursive core. Falsifier: one outside it.
+- M3. The converse fails in some games, because one response must serve every order in which the same actions
+  could have been filled in. Falsifier: equality of the two sets in all games where every subgame core is nonempty.
