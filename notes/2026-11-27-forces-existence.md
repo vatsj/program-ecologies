@@ -147,3 +147,21 @@ E(G with x_S fixed) for every proper nonempty S; (iii) for every S and a_S some 
 strictly preferred to x by all of S; (iv) nothing is strictly better for everyone.
 So the doc's equilibrium is much stronger than the leader-value core computed so far (L, or the sink version): the
 entrant–incumbent status quo is in L and is not an equilibrium outcome, since it is not a Nash equilibrium.
+
+## The object the RS means (2026-11-29): the leader-value core is not required to be Nash
+
+RS: "I mean the former, the LVC isn't always Nash." So only deviations are commitments; players who play their part
+of the plan remain free to respond. Clean statement (recursive, no response map on subprofiles):
+x is in the core of G iff for no coalition S and joint action a_S ≠ x_S is the core of G with a_S fixed nonempty and
+strictly better than x, throughout, for every member of S. This is L with the "commit to your own part of the plan"
+objections (a_S = x_S) removed. A response map indexed by subprofiles cannot express it, because the right response
+depends on who deviated, not only on which actions are filled in.
+Comparison on 20,000 random three-player, two-action games (`runs/lvc-deviations-only.json`, seed 20261203):
+
+| object | nonempty |
+|---|---|
+| L (all commitments count, empty subgame core forces nothing) | 16,104 (80.5%) |
+| deviations only, empty subgame core forces nothing | 16,150 (80.8%); the same set as L in 19,795 games, strictly larger in 205 |
+| deviations only, every deviation's subgame core required nonempty | 12,064 (60.3%) |
+
+In 6,747 games (34%) the deviations-only core is nonempty and contains no Nash equilibrium.
