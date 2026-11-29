@@ -96,3 +96,17 @@ Predictions before the run:
 - T2. Three players: the transferable core is nonempty more often than the non-transferable one, but not always.
   Falsifier: a lower rate, or 100%.
 - T3. Battle of the sexes stays empty with transfers. Falsifier: nonempty.
+
+Results (`runs/lvc-tu.json`, seed 20261130):
+
+| players × actions | games | nonempty with transfers | nonempty without | without only | with only |
+|---|---|---|---|---|---|
+| 2 × 3 | 5,000 | 4,235 (85%) | 4,090 (82%) | 0 | 145 |
+| 3 × 2 | 20,000 | 13,637 (68%) | 16,437 (82%) | 3,476 | 676 |
+| 3 × 3 | 2,000 | 1,370 (69%) | 1,640 (82%) | 337 | 67 |
+
+T1 holds. T3 holds (battle of the sexes: 2 + 2 > 3). T2 falsified: with three players transfers make the core
+nonempty *less* often on random games. Transfers enlarge what the grand coalition can deliver, but they also let a
+blocking coalition object whenever its total rises, without needing every member to gain at an actual outcome.
+Contrast: in the structured families of RESULTS "The leader-value core: where it exists" (Cournot, public goods)
+transfers removed most emptiness (Cournot: 82–94% empty without, 0–5% with).
