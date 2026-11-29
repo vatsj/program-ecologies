@@ -588,3 +588,8 @@ Add to this whenever a symbol or name is introduced. Values in brackets are the 
   finite game, and a strong Nash profile is a one-point sink.
   *Who picks the reply (RS, 2026-11-27):* the equilibrium's response map, not the leader. Equivalently S forces
   only the union of the sinks after its commitment; a strong Nash reply is forced only when it is the only sink.
+- **Sink** (RS's usage from 2026-11-29, replacing the RE's) — any nonempty set of follower profiles closed under
+  strictly improving moves by coalitions of followers, after a given commitment. *Minimal sink*: contains no smaller
+  sink (what P15 calls a sink); *maximal sink*: all follower profiles. A one-point sink is a strong Nash profile of
+  the followers' game. S forces B iff B contains every minimal sink after its commitment; in infinite games, where
+  minimal sinks may not exist: iff B is a sink reachable from every follower profile by improving moves.
