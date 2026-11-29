@@ -180,3 +180,20 @@ Claims before the check (three players, two actions, exhaustive search):
 - M2. Every realized outcome lies in the deviations-only recursive core. Falsifier: one outside it.
 - M3. The converse fails in some games, because one response must serve every order in which the same actions
   could have been filled in. Falsifier: equality of the two sets in all games where every subgame core is nonempty.
+
+Results (`runs/lve-deviation-map.json`, 3,000 random games, three players, two actions, seed 20261204):
+
+| | games |
+|---|---|
+| a response map of this kind exists | 1,637 (55%) |
+| recursive deviations-only core nonempty, every deviation's subgame core required nonempty | 1,804 (60%) |
+| the same with "empty forces nothing" | 2,418 (81%) |
+| the map's outcomes equal the first recursive core | 2,624 (87.5%) |
+| strictly fewer outcomes than it / some outcome outside it | 311 / 65 |
+| some realized outcome is not a Nash equilibrium | 735 |
+
+M1 holds. M2 falsified: in 17 games a realized outcome lies outside even the permissive recursive core. M3 holds.
+The RE's claim that the response map cannot express the object was wrong: with "inherited" defined through the
+map itself it does, and its outcomes need not be Nash. It is not identical to the recursive core: one response has
+to serve every order in which the same actions could have been filled in (fewer outcomes, 311 games), and nodes
+that count as inherited are exempt from the rationality test (more outcomes, 65 games).

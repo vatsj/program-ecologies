@@ -1480,3 +1480,14 @@ immigrants"** (RESULTS "Dominance contracts and refusal on islands"; the explain
   FairBot against the PA+1 provers (0.0085 of the prior). `notes/2026-11-23-maximal-factorizations.md`, addenda.
 - **The RE's guesses in that note:** PrudentBot in the largest factorization (F2), and the anchored equipotent set
   equal to the strong Nash factorization; both wrong, see the note.
+
+### Leader-value core formalization (2026-11-29)
+
+- **"A response map indexed by subprofiles cannot express the leader-value core" (RE).** Wrong (RS: deviations mean
+  disagreeing with a supercoalition). With a subprofile called inherited when some of its players play what the map
+  assigns them in response to the rest, and rationality required only at the root and at deviations, the map's
+  outcomes need not be Nash (735 of 3,000 random games have a non-Nash one) and equal the recursive deviations-only
+  core in 87.5% of games. `notes/2026-11-27-forces-existence.md`.
+- **The RE's predictions in that note that failed:** R2 (recursive core nonempty at least as often as the sink
+  version), T2 (transfers raise existence with three players), N3 (a one-level characterization of equilibria),
+  M2 (the map's outcomes always lie in the recursive core).
