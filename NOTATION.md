@@ -593,3 +593,9 @@ Add to this whenever a symbol or name is introduced. Values in brackets are the 
   sink (what P15 calls a sink); *maximal sink*: all follower profiles. A one-point sink is a strong Nash profile of
   the followers' game. S forces B iff B contains every minimal sink after its commitment; in infinite games, where
   minimal sinks may not exist: iff B is a sink reachable from every follower profile by improving moves.
+
+- **LIVE, leader implied value equilibrium** (RS, 2026-11-30): the name for the general notion that is to replace the
+  leader-value equilibrium (LVE) where some deviation has no rational reply; not yet defined, presumably built on
+  sinks. First desideratum (RS): every LVE is a LIVE. The RE's note: this holds by induction on the number of
+  uncommitted players if (i) a coalition objects only when every member prefers *everything* its deviation forces,
+  and (ii) what a deviation forces contains the LIVE outcomes of its subgame.
