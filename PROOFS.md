@@ -305,3 +305,24 @@ The entrant–incumbent status quo (P5, remark) is in L and is not an equilibriu
 - Each member of V\* equally likely across worlds (rotation symmetry of game and prior): RESULTS "Arm T under
   islands to infinity before time".
 - Refusing self-play production removes every self-play-only certificate: RESULTS "Provenance".
+
+**P19 (the Condorcet winner as the leader-value core, and where it fails; 2026-11-30; `src/condorcet_lve_example.py`).**
+Setting of P14: an odd number of voters, strict preferences, a voting game in which a strict majority voting
+unanimously for z makes z the outcome; x is the Condorcet winner. Recursive leader-value core: a coalition S
+commits a_S and forces the core of the game with a_S hard-coded.
+(a) If a commitment whose subgame has an empty core forces nothing, or forces the sinks of that subgame (P15), the
+core is exactly {x}.
+(b) If every commitment must have a nonempty subgame core (the response map must be total), a Condorcet winner does
+not give existence: five voters and four alternatives with i: x z t s, v1: t z x s, v2: x s t z, v3: s t x z,
+v4: z x s t have Condorcet winner x, and after i commits to z every outcome is blocked outright among the other
+four (x by {v1, v4} voting z, z by {v1, v2, v3} voting t, t by {v2, v3, v4} voting s, s by {v1, v4} voting z).
+*Proof.* (a) Uniqueness: the majority preferring x to y ≠ x commits to x, which decides the election, so its
+subgame core is {x}. Survival of x: suppose S commits and y, in the subgame core or in a sink, is preferred to x by
+all of S. The majority M preferring x to y is disjoint from S, hence among the followers, and by committing to x (a
+strictly improving move for M) it decides the election. So y is not in the subgame core; and a sink containing y is
+closed under that move and contains a profile with outcome x, which S does not prefer to x. (b) Each named group,
+with i's vote where it votes z, is a strict majority and each member prefers the new alternative (checked by the
+script); after such a commitment the outcome no longer depends on anyone, so that subgame's core is nonempty. ∎
+Remark. Not settled: the response-map version in which only players who change their action are committed. There a
+plan can park a voter on z so that it cannot commit to z, and the example in (b) is not decided (the exhaustive
+solver did not finish on four voters and four alternatives).
