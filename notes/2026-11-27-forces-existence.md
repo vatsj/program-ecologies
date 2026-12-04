@@ -197,3 +197,14 @@ The RE's claim that the response map cannot express the object was wrong: with "
 map itself it does, and its outcomes need not be Nash. It is not identical to the recursive core: one response has
 to serve every order in which the same actions could have been filled in (fewer outcomes, 311 games), and nodes
 that count as inherited are exempt from the rationality test (more outcomes, 65 games).
+
+## Who is committed in a joint deviation (2026-12-04)
+
+Correction to my chat statement of 2026-11-29 ("only those who change count as deviators"). `src/lve_deviation_map.py`
+lets a coalition commit any joint action other than its exact plan, so members who keep their planned action are
+committed too, as long as one member changes. This is needed for "no LVE outcome is strictly Pareto-dominated":
+with player 1 in {a, b}, player 2 in {x, z} and payoffs (a,x) = (1,1), (b,x) = (2,2), (b,z) = (0,3), (a,z) = (1,0),
+the reading where only changers commit keeps (a,x) (player 1's move to b is answered by z, and the pair cannot
+commit to (b,x) because player 2 does not change), though (b,x) is strictly better for both. The solver returns
+(b,x) alone. Consequence: no reply is strictly worse for every responder (hence for everyone) than another joint
+action against the committed actions.
