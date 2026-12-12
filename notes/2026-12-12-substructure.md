@@ -51,3 +51,10 @@ all members), i.e. strong Nash over response functions. In the prisoner's dilemm
 rewriting both functions to "open with C, answer in kind"; cooperation with in-kind replies is stable for every μ
 (always-defect ends at DD = 1; "answer with the opposite" cycles CC, DC, DD, CD and pays 2 + p1/2 ≤ 2.5; no pair
 rewrite pays both more than 3 since T + S < 2R). Hand calculation, not run.
+
+Battle of the Sexes under single-player turns (`src/lots_bos.py`; payoffs 2 and 1 for the favourite and the
+other's favourite, 0 on a mismatch). "Open with my favourite, then match" on both sides gives the first mover's
+favourite, payoffs (2 p1 + p2, p1 + 2 p2); it is not stable, since a player who rewrites to "always my favourite"
+wins for sure. The stable profiles (no single or joint rewrite strictly gains) all pay (2,1) or (1,2), for every
+μ tried: one side stubborn, the other matching. So μ does not select here; the notion returns the game's two pure
+equilibria.
