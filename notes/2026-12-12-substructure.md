@@ -32,3 +32,14 @@ responds to a, and the resulting profile → a. HOPE: all LVE are μ-stable for 
 (RS): it manifests the response functions in payoff profiles and gives bargaining where the LVC is empty.
 Open in the note as written (RE): whether μ is over players or coalitions; whether the payoff is the final
 profile or the long-run distribution; what a deviation is (a different response function throughout?).
+
+RS's answers (2026-12-12): μ is over coalitions (single players also worth studying); the payoff is the final
+profile, which does not unravel because a response function cannot know it moves last; stable means no coalition
+strictly improves all its members by changing its own response function, one function at a time.
+RE's check (`src/lots_pd.py`), one prisoner's dilemma, plan CC, singles answering in kind, the pair's turn playing
+the plan (the pair responds to nobody, so its response is a constant). Player 1 switches to "always defect". The
+final profile is distributed as the chain's stationary law: π(CC) = p12/(p1+p12), π(DC) = π(CC)·p1/(p2+p12),
+π(DD) = π(DC)·p2/p12, and the deviation pays iff π(DC) > π(DD), i.e. iff p12 > p2. So mutual cooperation is
+μ-stable iff the pair's share of turns is at most each single player's: the hope fails for full-support μ that
+weights the grand coalition above a single player, and holds here when single players get the turns. The pair's
+turn is a reset to the plan (forgiveness), and frequent resets make punishment too short.
