@@ -20,3 +20,15 @@ with some actions banned, play the first plan on the list that uses no banned ac
    Restricted games: player 2 bans second-game C: (DC, CD) = (5,5); both ban it: (CD, CD) = (4,4).
 Not proved; one game, one payoff vector. Product structure is not in the definition: it shows up through which
 subsets are worth committing to.
+
+## RS's "LV bargaining notion" (handwritten note, 2026-12-12)
+
+RS, on the doubled game: in his response-function definition the latest deviator leads (a commitment does not pin
+a player once someone else deviates), so answering in kind is an LVE reply, though not the only one. His note,
+transcribed: "Given game G with n players, fix a probability measure μ over [n]. Def: an LVE is μ-stable if no
+coalition can strongly improve their payoff in the following: fixing some large N (→ ∞), assign each coalition
+⌊Nμ⌋ 'lots', sorted into some random order. Then a ← ∅; for each lot in the sorted list, the specified coalition
+responds to a, and the resulting profile → a. HOPE: all LVE are μ-stable for all μ with full support." Purpose
+(RS): it manifests the response functions in payoff profiles and gives bargaining where the LVC is empty.
+Open in the note as written (RE): whether μ is over players or coalitions; whether the payoff is the final
+profile or the long-run distribution; what a deviation is (a different response function throughout?).
