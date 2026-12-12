@@ -43,3 +43,11 @@ final profile is distributed as the chain's stationary law: π(CC) = p12/(p1+p12
 μ-stable iff the pair's share of turns is at most each single player's: the hope fails for full-support μ that
 weights the grand coalition above a single player, and holds here when single players get the turns. The pair's
 turn is a reset to the plan (forgiveness), and frequent resets make punishment too short.
+
+Single-player turns (RS, 2026-12-12: coalitions must still be able to deviate together, or mutual defection in
+the prisoner's dilemma stands). RE's proposal: separate who gets turns (single players, by μ) from who may rewrite
+responses (any coalition, changing all its members' functions at once; stable = no coalition strictly gains for
+all members), i.e. strong Nash over response functions. In the prisoner's dilemma: all-defect is left by the pair
+rewriting both functions to "open with C, answer in kind"; cooperation with in-kind replies is stable for every μ
+(always-defect ends at DD = 1; "answer with the opposite" cycles CC, DC, DD, CD and pays 2 + p1/2 ≤ 2.5; no pair
+rewrite pays both more than 3 since T + S < 2R). Hand calculation, not run.
