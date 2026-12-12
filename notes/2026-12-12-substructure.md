@@ -58,3 +58,14 @@ favourite, payoffs (2 p1 + p2, p1 + 2 p2); it is not stable, since a player who 
 wins for sure. The stable profiles (no single or joint rewrite strictly gains) all pay (2,1) or (1,2), for every
 μ tried: one side stubborn, the other matching. So μ does not select here; the notion returns the game's two pure
 equilibria.
+
+RS (2026-12-12): the Battle of the Sexes result is that μ does not matter, which is the hope's content (LVE stable
+for all full-support μ). Test on 3,000 random two-player 2x2 games (`src/lots_hope.py`, `runs/lots-hope.json`;
+single-player turns, coalitional rewrites, μ = 0.2, 0.5, 0.8 for player 1; LVE outcomes by P15(b), i.e. with
+permanent commitments, not RS's latest-deviator-leads definition, which is not yet written down): of 2,967 LVE
+outcomes, 2,343 (79%) are the sure outcome of a stable profile at all three μ, 378 at some but not all, 246 at
+none; the stable set is the same at the three μ in 2,322 games (77%) and nonempty at all three in 2,865.
+Mechanism of failure, e.g. payoffs (0,0) = (2,4), (0,1) = (4,3), (1,0) = (3,1), (1,1) = (1,2), LVE (0,0): player 1
+is deterred from action 1 only if it stays there to be punished at (1,1); in the lots process it moves on to
+(0,1), and play cycles (0,0), (1,0), (1,1), (0,1) with player 1 averaging 2.5 > 2 at equal turns. Time shares in
+such cycles are where μ enters.
