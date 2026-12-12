@@ -69,3 +69,21 @@ Mechanism of failure, e.g. payoffs (0,0) = (2,4), (0,1) = (4,3), (1,0) = (3,1), 
 is deterred from action 1 only if it stays there to be punished at (1,1); in the lots process it moves on to
 (0,1), and play cycles (0,0), (1,0), (1,1), (0,1) with player 1 averaging 2.5 > 2 at equal turns. Time shares in
 such cycles are where μ enters.
+
+Split of the hope test by whether the LVE outcome is a Nash equilibrium of the base game (same 3,000 games):
+Nash: 2,194 outcomes, 2,109 (96%) stable at all three μ, 41 at none; not Nash: 773 outcomes, 234 (30%) stable at
+all three, 205 at none. So "commitment of the deviator" is most of the dividing line, not all of it.
+
+## Bans and dominance (RS, 2026-12-12: "commit against an action" resembles IEWDS)
+
+RE's schema: a notion is fixed by (i) what the others do after a player or coalition bans some of its own actions
+and (ii) whether the ban must pay against a given profile or against every profile.
+  others stay put, against a given x: (strong) Nash; others stay put, against every profile: dominance, whose
+  iteration is IESDS / IEWDS; others re-equilibrate in the restricted game, against a given x: the LVE with
+  commitments to subsets; others re-equilibrate, against every profile: an iterated elimination by commitment
+  (not yet defined or run).
+Analogy proposed for the hope: turn order in the lots process ~ order of elimination; "stable for every μ" ~
+"survives every order". On the dominance side the true statement is that strict Nash equilibria survive every
+order of IEWDS (non-strict ones can be deleted, depending on order). Obstacle on our side: an LVE of a game need
+not be an LVE of the game after another player's ban is carried out, because in the reduced game a player objects
+alone where in the full game the objection needed the banner's consent as well (the IIA failure again).
