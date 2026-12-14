@@ -87,3 +87,23 @@ Analogy proposed for the hope: turn order in the lots process ~ order of elimina
 order of IEWDS (non-strict ones can be deleted, depending on order). Obstacle on our side: an LVE of a game need
 not be an LVE of the game after another player's ban is carried out, because in the reduced game a player objects
 alone where in the full game the objection needed the banner's consent as well (the IIA failure again).
+
+## IECDS (RS, 2026-12-14): the bottom-right cell
+
+RS's definition: IESDS augmented by "a player eliminates a strategy if the subgame that leaves is IECDS-solvable
+to something good for that player"; claimed necessary, not obviously sufficient; claimed one strategy at a time is
+enough, via two decompositions: (1) committing to a dominant strategy = eliminating everything it dominates;
+(2) a coalition committing to a strict Pareto improvement = each member committing in turn.
+RE's notes (hand-worked on the prisoner's dilemma, Battle of the Sexes, stag hunt; nothing run):
+- Augmenting IESDS removes cooperation: C is strictly dominated in the prisoner's dilemma, so the dominance step
+  alone solves the game to DD. Dominance is an "others stay put" test. The commitment rule already gives best
+  replies once only one player has choices left, so dropping the dominance step loses nothing there.
+- "Solvable to" needs a quantifier: Battle of the Sexes solves to (A,A) if player 1 eliminates first and to (B,B)
+  if player 2 does. Cautious reading: good under every way the subgame can resolve.
+- "Good" needs a benchmark. "Better than every profile that uses the eliminated strategy" leaves the prisoner's
+  dilemma unsolved even for the pair, since (D,C) beats (C,C) for player 1. Comparing with what the game would
+  otherwise resolve to makes the definition circular at a given game (a fixed point, not a recursion).
+- (1) holds, and more generally a single player's commitment to one action is a sequence of single eliminations,
+  provided nobody else may eliminate in between. (2) fails in the prisoner's dilemma: once player 1 has given up
+  D, player 2's best elimination is C. It holds where each step is self-enforcing (stag hunt). So coalitions need
+  simultaneous eliminations.
