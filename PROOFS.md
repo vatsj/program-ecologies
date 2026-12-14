@@ -347,3 +347,11 @@ proportional to the turn share of the player who must move next; the pair is the
 is available whatever the original responses were. ∎
 Remark. No threat is used: (a) and (b) need no punishment, so there is nothing non-credible in them. They are
 also uninformative for that reason; the response game does work only where a is not a Nash equilibrium of G.
+Remark 2 (2026-12-14). The hypothesis of (b) is strong Nash against *jointly randomized* coalition deviations (a
+coalition coin), which is strictly stronger than strong Nash in the mixed extension, where deviators mix
+independently: with actions a, b, c for each of two players, (a,a) = (1,1), (b,b) = (3,0), (c,c) = (0,3) and
+(−10,−10) elsewhere, half-half on (b,b) and (c,c) pays 1.5 each, while no independent mixture pays both more than
+1 (grid check). (b) is sufficient, not necessary: the lotteries a coalition can produce in the response game are
+those reachable by one-player-at-a-time moves, with time shares set by μ; in this example the pair cannot get from
+(b,b) to (c,c) without passing through a cell worth −10. That reachable set is neither the product lotteries nor
+all joint ones (a two-by-two cycle's law is a product only at equal turn shares), so the exact condition is open.
