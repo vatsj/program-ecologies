@@ -326,3 +326,24 @@ script); after such a commitment the outcome no longer depends on anyone, so tha
 Remark. Not settled: the response-map version in which only players who change their action are committed. There a
 plan can park a voter on z so that it cannot commit to z, and the example in (b) is not decided (the exhaustive
 solver did not finish on four voters and four alternatives).
+
+**P20 (the response game at a Nash profile; 2026-12-14; `src/response_game_example.py`).** RS's response game
+R(G, μ, a): each player i chooses a response function from the others' actions to its own; play starts at the
+profile a; players take turns with frequencies μ, the player on turn replacing its action by its response to the
+others' current actions; payoffs are the expected payoffs of the final profile as the number of turns grows.
+(a) If a is a Nash equilibrium of G, the constant responses "always a_i" are a Nash equilibrium of R(G, μ, a) for
+every μ and from every starting profile, and play ends on a.
+(b) If no coalition S has a joint lottery over its own actions that, against a_{-S}, strictly raises every
+member's expected payoff, the constant responses are a strong Nash equilibrium of R(G, μ, a) for every μ.
+(c) A pure strong Nash equilibrium is not enough for (b), and then no strong Nash equilibrium of the response game
+ends surely on a: with (U,L) = (1,1), (U,R) = (3,0), (D,L) = (0,3), (D,R) = (0.9,0.9), the profile (U,L) is a
+strict strong Nash equilibrium, and the pair can rewrite its responses to cycle through the four cells, in one
+direction or the other, for (1.9 p1 + 3 p2)/2 or (1.9 p2 + 3 p1)/2 each; the larger is at least 1.225 > 1.
+*Proof.* (a), (b): against constants the outsiders never move, so whatever functions S uses, the final profile is
+(b_S, a_{-S}) with b_S drawn from some law; a member's payoff is its expectation under that law. For a single
+player this is at most u_i(a) by Nash; for a coalition it cannot strictly raise every member by hypothesis. From
+another start every player is at a_i after its first turn. (c): a cycle visits each cell for a time inversely
+proportional to the turn share of the player who must move next; the pair is the whole player set, so its rewrite
+is available whatever the original responses were. ∎
+Remark. No threat is used: (a) and (b) need no punishment, so there is nothing non-credible in them. They are
+also uninformative for that reason; the response game does work only where a is not a Nash equilibrium of G.
